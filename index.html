@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Codex 桌面端最佳实践离线学习手册：从 Agent、Skill、MCP 到迁移审计表。"
+    />
+    <meta name="theme-color" content="#f6f0e5" />
+    <title>Codex 桌面端学习手册</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到课程内容</a>
+
+    <div class="top-progress" aria-hidden="true">
+      <span id="topProgress"></span>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="课程导航">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">C</div>
+          <div>
+            <p class="brand-kicker">Offline Field Guide</p>
+            <p class="brand-name">Codex 桌面端</p>
+          </div>
+        </div>
+
+        <div class="progress-card" aria-live="polite">
+          <div class="progress-copy">
+            <span>学习进度</span>
+            <strong id="progressText">0 / 11</strong>
+          </div>
+          <div
+            class="progress-track"
+            id="progressTrack"
+            role="progressbar"
+            aria-label="课程完成进度"
+            aria-valuemin="0"
+            aria-valuemax="11"
+            aria-valuenow="0"
+          >
+            <span id="progressBar"></span>
+          </div>
+          <p id="progressHint">先完成第一课，建立整张知识地图。</p>
+        </div>
+
+        <nav class="lesson-nav" id="lessonNav" aria-label="课程目录"></nav>
+
+        <div class="sidebar-footer">
+          <button class="text-button" id="resetProgress" type="button">
+            重置本机进度
+          </button>
+          <p>无需登录。进度只保存在当前浏览器。</p>
+        </div>
+      </aside>
+
+      <button
+        class="sidebar-backdrop"
+        id="sidebarBackdrop"
+        type="button"
+        aria-label="关闭课程目录"
+        hidden
+      ></button>
+
+      <div class="page">
+        <header class="mobile-header">
+          <button
+            class="menu-button"
+            id="menuButton"
+            type="button"
+            aria-controls="sidebar"
+            aria-expanded="false"
+            aria-label="打开课程目录"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <div class="mobile-brand">
+            <strong>Codex 桌面端</strong>
+            <span id="mobileProgress">0 / 11</span>
+          </div>
+        </header>
+
+        <main id="main-content" tabindex="-1">
+          <noscript>
+            <div class="noscript">
+              本学习站需要启用 JavaScript 才能显示课程、保存进度和检查答案。
+            </div>
+          </noscript>
+          <div id="lessonRoot"></div>
+        </main>
+
+        <footer class="site-footer">
+          <span>Codex 桌面端最佳实践 · 离线学习版</span>
+          <span>内容依据 codex-cli-best-practice 的学习笔记整理</span>
+        </footer>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
